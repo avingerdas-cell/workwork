@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>我的个人年度提名 - 胜利女神一周年</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+            background: #000;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .mobile-container {
+            width: 100%;
+            max-width: 430px;
+            min-height: 100vh;
+            background: #c0c0c0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 顶部状态栏 */
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            background: #c0c0c0;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .status-icons {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .status-icons span {
+            width: 18px;
+            height: 18px;
+            background: #333;
+            border-radius: 2px;
+        }
+
+        /* 顶部预留区 */
+        .header-reserved {
+            text-align: center;
+            padding: 40px 20px;
+            background: #b0b0b0;
+            color: #666;
+            font-size: 12px;
+            position: relative;
+        }
+
+        .sound-toggle {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
+
+        /* 海报主体 */
+        .poster-section {
+            padding: 20px;
+            background: #c0c0c0;
+        }
+
+        /* 标题区域 */
+        .poster-header {
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .poster-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #2c7a7b;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+
+        .poster-subtitle {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .poster-date {
+            position: absolute;
+            right: 0;
+            top: 0;
+            font-size: 16px;
+            color: #666;
+            transform: rotate(-15deg);
+            font-style: italic;
+        }
+
+        /* 九宫格 */
+        .poster-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .poster-cell {
+            aspect-ratio: 1;
+            background: #fff;
+            border: 2px solid #e0e0e0;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .cell-image {
+            width: 100%;
+            height: 75%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 12px;
+        }
+
+        .cell-text {
+            width: 100%;
+            height: 25%;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            font-size: 10px;
+            color: #f6ad55;
+            font-weight: 600;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        /* 底部区域 */
+        .poster-footer {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .footer-left {
+            text-align: center;
+        }
+
+        .q-decoration {
+            width: 80px;
+            height: 80px;
+            background: #e0e0e0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 12px;
+            margin: 0 auto 8px;
+        }
+
+        .game-logo {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .footer-center {
+            text-align: center;
+        }
+
+        .footer-text {
+            font-size: 13px;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .footer-highlight {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .footer-right {
+            text-align: center;
+        }
+
+        .qr-placeholder {
+            width: 80px;
+            height: 80px;
+            background: #fff;
+            border: 2px dashed #999;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 11px;
+            margin: 0 auto;
+        }
+
+        /* 操作按钮区 */
+        .action-section {
+            padding: 20px;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 14px;
+            background: transparent;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            color: #667eea;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        /* 未完成提示弹窗 */
+        .incomplete-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+        }
+
+        .incomplete-modal.active {
+            display: flex;
+        }
+
+        .incomplete-content {
+            background: #fff;
+            border-radius: 16px;
+            padding: 32px 24px;
+            width: 80%;
+            max-width: 300px;
+            text-align: center;
+        }
+
+        .incomplete-text {
+            font-size: 15px;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .btn-back {
+            padding: 12px 32px;
+            background: transparent;
+            border: 1px solid #667eea;
+            border-radius: 8px;
+            color: #667eea;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* 分享成功提示 */
+        .share-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+        }
+
+        .share-modal.active {
+            display: flex;
+        }
+
+        .share-content {
+            background: #fff;
+            border-radius: 16px;
+            padding: 32px 24px;
+            width: 80%;
+            max-width: 300px;
+            text-align: center;
+        }
+
+        .share-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .share-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .share-text {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 24px;
+        }
+
+        .btn-ok {
+            padding: 12px 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <!-- 顶部状态栏 -->
+        <div class="status-bar">
+            <span>12:00</span>
+            <div class="status-icons">
+                <span style="width: 16px; height: 12px; background: transparent; border: 2px solid #333;"></span>
+                <span style="width: 18px; height: 12px;"></span>
+                <span style="width: 24px; height: 12px; border-radius: 3px;"></span>
+            </div>
+        </div>
+
+        <!-- 顶部预留区 -->
+        <div class="header-reserved">
+            顶部预留区域
+            <div class="sound-toggle">🔊</div>
+        </div>
+
+        <!-- 海报主体 -->
+        <div class="poster-section">
+            <div class="poster-header">
+                <div class="poster-title">我的个人年度提名</div>
+                <div class="poster-subtitle">创建人：自动拉取ID</div>
+                <div class="poster-date" id="posterDate">2026.3.17</div>
+            </div>
+
+            <!-- 九宫格 -->
+            <div class="poster-grid" id="posterGrid">
+                <!-- JS生成 -->
+            </div>
+
+            <!-- 底部区域 -->
+            <div class="poster-footer">
+                <div class="footer-left">
+                    <div class="q-decoration">Q版装饰</div>
+                    <div class="game-logo">游戏LOGO占位</div>
+                </div>
+                <div class="footer-center">
+                    <div class="footer-text">
+                        胜利女神：新的希望<br>
+                        一周年庆典火热进行中！<br>
+                        <span class="footer-highlight">扫描二维码获取您的专属年度提名→</span>
+                    </div>
+                </div>
+                <div class="footer-right">
+                    <div class="qr-placeholder">二维码占位</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 操作按钮区 -->
+        <div class="action-section">
+            <button class="btn-primary" onclick="sharePoster()">
+                保存并分享海报
+            </button>
+            <button class="btn-secondary" onclick="backToEdit()">
+                返回编辑
+            </button>
+        </div>
+    </div>
+
+    <!-- 未完成提示弹窗 -->
+    <div class="incomplete-modal" id="incompleteModal">
+        <div class="incomplete-content">
+            <div class="incomplete-text">
+                请完成所有九宫格设置再点击<br>保存提名名单~
+            </div>
+            <button class="btn-back" onclick="closeIncompleteModal()">返回</button>
+        </div>
+    </div>
+
+    <!-- 分享成功提示 -->
+    <div class="share-modal" id="shareModal">
+        <div class="share-content">
+            <div class="share-icon">🎉</div>
+            <div class="share-title">分享成功！</div>
+            <div class="share-text">海报已保存到历史记录<br>快去分享给好友吧~</div>
+            <button class="btn-ok" onclick="closeShareModal()">确定</button>
+        </div>
+    </div>
+
+    <script>
+        // 加载九宫格数据
+        function loadGridData() {
+            const savedGrid = localStorage.getItem('savedGrid');
+            if (!savedGrid) {
+                // 没有数据，显示未完成提示
+                showIncompleteModal();
+                return;
+            }
+
+            const gridData = JSON.parse(savedGrid);
+
+            // 检查是否完成9格
+            const filledCount = gridData.filter(cell =>
+                cell.prefix && cell.suffix && cell.character
+            ).length;
+
+            if (filledCount < 9) {
+                showIncompleteModal();
+                return;
+            }
+
+            // 渲染九宫格
+            renderPoster(gridData);
+
+            // 设置日期
+            const saveTime = localStorage.getItem('saveTime');
+            if (saveTime) {
+                const date = new Date(saveTime);
+                document.getElementById('posterDate').textContent =
+                    date.toLocaleDateString('zh-CN', {
+                        year: 'numeric',
+                        month: 'numeric',
+                        day: 'numeric'
+                    }).replace(/\//g, '.');
+            }
+        }
+
+        // 渲染海报九宫格
+        function renderPoster(gridData) {
+            const container = document.getElementById('posterGrid');
+            container.innerHTML = gridData.map(cell => `
+                <div class="poster-cell">
+                    <div class="cell-image">${cell.character.name.slice(0, 2)}</div>
+                    <div class="cell-text">最${cell.prefix}的${cell.suffix}</div>
+                </div>
+            `).join('');
+        }
+
+        // 显示未完成提示
+        function showIncompleteModal() {
+            document.getElementById('incompleteModal').classList.add('active');
+        }
+
+        // 关闭未完成提示
+        function closeIncompleteModal() {
+            document.getElementById('incompleteModal').classList.remove('active');
+            // 返回编辑页
+            window.location.href = 'editor.html';
+        }
+
+        // 分享海报
+        function sharePoster() {
+            // 模拟分享成功
+            document.getElementById('shareModal').classList.add('active');
+
+            // 实际项目中这里会调用分享API或生成图片
+            // 例如：html2canvas 生成图片后分享
+        }
+
+        // 关闭分享成功提示
+        function closeShareModal() {
+            document.getElementById('shareModal').classList.remove('active');
+        }
+
+        // 返回编辑
+        function backToEdit() {
+            window.location.href = 'editor.html';
+        }
+
+        // 初始化加载
+        loadGridData();
+    </script>
+</body>
+</html>
